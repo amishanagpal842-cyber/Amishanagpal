@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindtigate - Your Mental Health Companion</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <button class="analytics-toggle" onclick="toggleAnalytics()">📊</button>
+    
+    <div class="analytics-dashboard" id="analyticsDashboard" style="display: none;">
+        <h3 style="margin-bottom: 15px; color: #0f62fe;">Analytics Dashboard</h3>
+        <div id="analyticsContent">
+            <div style="margin-bottom: 10px;">
+                <strong>Session Insights:</strong>
+                <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                    • Conversations: <span id="sessionCount">0</span><br>
+                    • Avg Sentiment: <span id="avgSentiment">Neutral</span><br>
+                    • Risk Level: <span id="riskLevel">Low</span>
+                </div>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <strong>Active Services:</strong>
+                <div style="font-size: 11px; margin-top: 5px;">
+                    <span style="color: #0f62fe;">● AI Assistant</span><br>
+                    <span style="color: #8a3ffc;">● Natural Language Processing</span><br>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <div class="header">
+                <div class="logo">M</div>
+                <h1>Mindtigate Login</h1>
+            </div>
+            <p>Sign in to access your personalized mental health companion.</p>
+
+            <form id="loginForm">
+                <input type="email" id="emailInput" placeholder="Email" required>
+                <input type="password" id="passwordInput" placeholder="Password" required>
+                <button type="submit" class="login-button">Log In</button>
+            </form>
+
+            <a href="#" class="forgot-password-link" onclick="alert('Password reset simulated. A link would be sent to your email.')">
+                Forgot Password?</a>
+
+            <div class="divider">OR</div>
+            
+            <button type="button" class="google-login-button" onclick="mindtigate.handleSimulatedGoogleLogin()">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/768px-Google_%22G%22_logo.svg.png" 
+                alt="Google Logo">
+                Sign in with Google
+            </button>
+            
+        </div>
+    </div>
+
+    <div class="chat-container-wrapper" id="chatWrapper" style="display: none;">
+        <div class="chat-container">
+            <div class="header">
+                <div class="logo">M</div>
+                <h1>Mindtigate</h1>
+                <p class="status">Online</p>
+                <button class="logout-button" onclick="mindtigate.logout()">Logout</button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="avatar bot-avatar">
+                        M
+                        <div class="ai-indicator">AI</div>
+                    </div>
+                    <div class="message-bubble">
+                        <div>Hey there!💙<br><br>I am Mindtigate- Your AI mental health companion. What's on your mind today?</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="avatar bot-avatar">
+                    M
+                    <div class="ai-indicator">AI</div>
+                </div>
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span style="margin-left: 10px; font-size: 12px; color: #666;">Mindtigate is thinking...</span>
+            </div>
+
+            <div class="input-area">
+                <input 
+                    type="text" 
+                    class="input-field" 
+                    id="messageInput" 
+                    placeholder="Share what's on your mind..."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="send-button" onclick="sendMessage()">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script>
+        const firebaseConfig = {
+           apiKey: "AIzaSyArqgSROPGhpfG1ap4QhosTs4xaGa2aVLo",
+           authDomain: "mindtigate.firebaseapp.com",
+           projectId: "mindtigate",
+           storageBucket: "mindtigate.firebasestorage.app",
+           messagingSenderId: "910647832888",
+           appId: "1:910647832888:web:3a8fb199341e0bce1111cd",
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
